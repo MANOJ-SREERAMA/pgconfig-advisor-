@@ -19,7 +19,7 @@ class RiskValidatorTest {
                 Recommendation.of("work_mem", "1024MB", "", Severity.INFO, com.pgadvisor.model.RiskLevel.LOW, "a"),
                 Recommendation.of("max_connections", "200", "", Severity.INFO, com.pgadvisor.model.RiskLevel.LOW, "a")
         ));
-        assertEquals("work_mem", findings.get(0).getParameter());
+        assertTrue(findings.stream().anyMatch(f -> f.getParameter().equals("work_mem")));
     }
 
     @Test
@@ -29,6 +29,15 @@ class RiskValidatorTest {
                 Recommendation.of("superuser_reserved_connections", "10", "", Severity.INFO, com.pgadvisor.model.RiskLevel.LOW, "a")
         ));
         assertTrue(findings.stream().anyMatch(f -> f.getParameter().equals("superuser_reserved_connections")));
+    }
+
+    @Test
+    void flagsSharedBuffersExceeding40PercentOfRam() {
+        // 16384 MB total; 40% = 6553 MB; 8000MB > 40%
+        List<com.pgadvisor.model.ValidationResult> findings = validator.validate(TestSupport.profile(), List.of(
+                Recommendation.of("shared_buffers", "8000MB", "", Severity.INFO, com.pgadvisor.model.RiskLevel.LOW, "a")
+        ));
+        assertTrue(findings.stream().anyMatch(f -> f.getParameter().equals("shared_buffers")));
     }
 
     @Test

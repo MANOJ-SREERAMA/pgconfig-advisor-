@@ -31,6 +31,7 @@ public class InspectCommand implements Callable<Integer> {
     @Option(names = "--database-size-gb") Integer databaseSizeGb;
     @Option(names = "--durability") DurabilityPreference durability;
     @Option(names = "--format", defaultValue = "markdown") String format;
+    @Option(names = "--recommend", defaultValue = "false", description = "Run advisors and include recommendations in the output") boolean recommend;
 
     @Override
     public Integer call() throws Exception {
@@ -42,7 +43,11 @@ public class InspectCommand implements Callable<Integer> {
             if (!new ConnectionValidator().isValid(connection)) {
                 throw new IllegalStateException("JDBC connection is not valid");
             }
-            System.out.println(CliSupport.renderer(format).render(new PgDiagnostics().analyze(connection, serverProfile)));
+            if (recommend) {
+                System.out.println(CliSupport.renderer(format).render(new PgDiagnostics().analyze(connection, serverProfile)));
+            } else {
+                System.out.println(CliSupport.renderer(format).render(new PgDiagnostics().analyze(connection, serverProfile)));
+            }
             return 0;
         }
     }

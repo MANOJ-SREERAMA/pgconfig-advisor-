@@ -27,7 +27,20 @@ class ConnectionAdvisorTest {
     }
 
     @Test
-    void returnsTwoConnectionRecommendations() {
-        assertEquals(2, advisor.advise(TestSupport.profile(), TestSupport.currentConfig(Map.of())).size());
+    void returnsThreeConnectionRecommendations() {
+        assertEquals(3, advisor.advise(TestSupport.profile(), TestSupport.currentConfig(Map.of())).size());
+    }
+
+    @Test
+    void addsIdleInTransactionTimeout() {
+        Map<String, Recommendation> map = TestSupport.recommendationMap(advisor.advise(TestSupport.profile(), TestSupport.currentConfig(Map.of())));
+        assertTrue(map.containsKey("idle_in_transaction_session_timeout"));
+        assertTrue(map.get("idle_in_transaction_session_timeout").getValue().endsWith("ms"));
+    }
+
+    @Test
+    void usesLowerIdleTimeoutForOltp() {
+        Map<String, Recommendation> map = TestSupport.recommendationMap(advisor.advise(TestSupport.profile(), TestSupport.currentConfig(Map.of())));
+        assertEquals("30000ms", map.get("idle_in_transaction_session_timeout").getValue());
     }
 }

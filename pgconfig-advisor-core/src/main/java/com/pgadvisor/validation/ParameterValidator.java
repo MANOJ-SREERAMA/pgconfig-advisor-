@@ -27,6 +27,8 @@ public class ParameterValidator {
         register("full_page_writes", new ParameterConstraint("full_page_writes", null, null, Set.of("on", "off"), null));
         register("autovacuum", new ParameterConstraint("autovacuum", null, null, Set.of("on", "off"), null));
         register("max_parallel_workers_per_gather", new ParameterConstraint("max_parallel_workers_per_gather", 0d, 1024d, null, "9.6"));
+        register("huge_pages", new ParameterConstraint("huge_pages", null, null, Set.of("on", "off", "try"), null));
+        register("idle_in_transaction_session_timeout", new ParameterConstraint("idle_in_transaction_session_timeout", 0d, 2147483647d, null, null));
     }
 
     public List<ValidationResult> validate(CurrentPgConfig config) {

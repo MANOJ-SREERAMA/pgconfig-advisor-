@@ -10,6 +10,7 @@ public class RecommendationReport {
     private ServerProfile profile;
     private List<Recommendation> recommendations = new ArrayList<>();
     private List<ValidationResult> validations = new ArrayList<>();
+    private List<String> notes = new ArrayList<>();
 
     public RecommendationReport() {
     }
@@ -24,6 +25,8 @@ public class RecommendationReport {
     public void setRecommendations(List<Recommendation> recommendations) { this.recommendations = recommendations; }
     public List<ValidationResult> getValidations() { return validations; }
     public void setValidations(List<ValidationResult> validations) { this.validations = validations; }
+    public List<String> getNotes() { return notes; }
+    public void setNotes(List<String> notes) { this.notes = notes; }
 
     public RecommendationReport addRecommendation(Recommendation recommendation) {
         recommendations.add(recommendation);
@@ -32,6 +35,11 @@ public class RecommendationReport {
 
     public RecommendationReport addValidation(ValidationResult validation) {
         validations.add(validation);
+        return this;
+    }
+
+    public RecommendationReport addNote(String note) {
+        notes.add(note);
         return this;
     }
 
