@@ -1,0 +1,13 @@
+name: analytics-example
+description: Analytical reporting workload
+serverProfile:
+  name: analytics
+  totalMemoryMb: 65536
+  cpuCores: 24
+  storageType: NETWORK_ATTACHED
+  workloadType: OLAP
+  expectedConnections: 120
+  postgresVersion: "15"
+  dedicatedDbHost: true
+  databaseSizeGb: 1500
+  durabilityPreference: BALANCED

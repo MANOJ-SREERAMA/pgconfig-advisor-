@@ -1,0 +1,2 @@
+rootProject.name = 'pgconfig-advisor'
+include 'pgconfig-advisor-core', 'pgconfig-advisor-jdbc', 'pgconfig-advisor-cli'

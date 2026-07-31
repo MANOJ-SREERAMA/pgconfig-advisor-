@@ -1,0 +1,13 @@
+name: ecommerce-example
+description: Write-heavy transactional workload
+serverProfile:
+  name: ecommerce
+  totalMemoryMb: 32768
+  cpuCores: 16
+  storageType: SSD
+  workloadType: WRITE_HEAVY
+  expectedConnections: 500
+  postgresVersion: "15"
+  dedicatedDbHost: true
+  databaseSizeGb: 500
+  durabilityPreference: MAX_SAFETY

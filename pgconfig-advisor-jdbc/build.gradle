@@ -1,0 +1,4 @@
+dependencies {
+    api project(':pgconfig-advisor-core')
+    implementation 'org.postgresql:postgresql:42.7.12'
+}
