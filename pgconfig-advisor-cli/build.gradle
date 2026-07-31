@@ -1,0 +1,13 @@
+plugins {
+    id 'application'
+}
+
+dependencies {
+    implementation project(':pgconfig-advisor-core')
+    implementation project(':pgconfig-advisor-jdbc')
+    implementation 'info.picocli:picocli:4.7.7'
+}
+
+application {
+    mainClass = 'com.pgadvisor.cli.PgAdvisorApp'
+}

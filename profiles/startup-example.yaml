@@ -1,0 +1,13 @@
+name: startup-example
+description: Small startup deployment
+serverProfile:
+  name: startup
+  totalMemoryMb: 4096
+  cpuCores: 4
+  storageType: SSD
+  workloadType: MIXED
+  expectedConnections: 100
+  postgresVersion: "15"
+  dedicatedDbHost: false
+  databaseSizeGb: 50
+  durabilityPreference: BALANCED

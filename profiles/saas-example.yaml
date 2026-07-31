@@ -1,0 +1,13 @@
+name: saas-example
+description: General purpose SaaS workload
+serverProfile:
+  name: saas
+  totalMemoryMb: 16384
+  cpuCores: 8
+  storageType: SSD
+  workloadType: OLTP
+  expectedConnections: 300
+  postgresVersion: "15"
+  dedicatedDbHost: true
+  databaseSizeGb: 200
+  durabilityPreference: BALANCED

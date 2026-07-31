@@ -1,0 +1,13 @@
+name: minimal-example
+description: Minimal footprint deployment
+serverProfile:
+  name: minimal
+  totalMemoryMb: 2048
+  cpuCores: 2
+  storageType: HDD
+  workloadType: READ_HEAVY
+  expectedConnections: 30
+  postgresVersion: "15"
+  dedicatedDbHost: false
+  databaseSizeGb: 20
+  durabilityPreference: MAX_PERFORMANCE
