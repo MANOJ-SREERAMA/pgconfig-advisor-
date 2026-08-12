@@ -22,4 +22,26 @@ class MarkdownReportRendererTest {
         report.addValidation(ValidationResult.of("fsync", "warning", Severity.WARNING, RiskLevel.MEDIUM));
         assertTrue(renderer.render(report).contains("## Validation findings"));
     }
+
+    @Test
+    void rendersExecutiveSummarySection() {
+        String output = renderer.render(TestSupport.sampleReport());
+        assertTrue(output.contains("## Executive Summary"));
+    }
+
+    @Test
+    void executiveSummaryContainsTopRecommendations() {
+        String output = renderer.render(TestSupport.sampleReport());
+        assertTrue(output.contains("## Executive Summary"));
+        assertTrue(output.contains("1."));
+    }
+
+    @Test
+    void rendersNotesWhenPresent() {
+        var report = TestSupport.sampleReport();
+        report.addNote("ALTER TABLE my_table SET (autovacuum_vacuum_scale_factor = 0.01);");
+        String output = renderer.render(report);
+        assertTrue(output.contains("## Per-table suggestions"));
+        assertTrue(output.contains("ALTER TABLE"));
+    }
 }

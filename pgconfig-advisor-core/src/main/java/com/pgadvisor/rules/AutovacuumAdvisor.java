@@ -2,6 +2,7 @@ package com.pgadvisor.rules;
 
 import com.pgadvisor.model.CurrentPgConfig;
 import com.pgadvisor.model.Recommendation;
+import com.pgadvisor.model.RecommendationReport;
 import com.pgadvisor.model.RiskLevel;
 import com.pgadvisor.model.ServerProfile;
 import com.pgadvisor.model.Severity;
@@ -22,5 +23,22 @@ public class AutovacuumAdvisor implements Advisor {
                 Recommendation.of("autovacuum_analyze_scale_factor", writeHeavy ? "0.02" : "0.05", "Refresh statistics often enough for accurate plans.", Severity.INFO, RiskLevel.LOW, name()),
                 Recommendation.of("autovacuum_work_mem", FormatUtils.mb(MemoryCalculator.clamp(profile.getTotalMemoryMb() / 32, 64, 1024)), "Give each autovacuum worker memory to avoid disk spill.", Severity.INFO, RiskLevel.LOW, name())
         );
+    }
+
+    /**
+     * Populates per-table ALTER TABLE suggestions into the report's notes section.
+     * Call this after generating recommendations for high-churn workloads.
+     */
+    public void addTableSuggestions(ServerProfile profile, RecommendationReport report) {
+        boolean writeHeavy = profile.getWorkloadType() == WorkloadType.WRITE_HEAVY || profile.getWorkloadType() == WorkloadType.OLTP;
+        if (!writeHeavy) {
+            return;
+        }
+        report.addNote("-- Per-table autovacuum tuning for high-churn tables (adjust <schema.table> as needed):");
+        report.addNote("ALTER TABLE <schema.table> SET (autovacuum_vacuum_scale_factor = 0.01, autovacuum_analyze_scale_factor = 0.005);");
+        if (profile.getWorkloadType() == WorkloadType.WRITE_HEAVY) {
+            report.addNote("-- For append-only or event log tables consider fillfactor 100:");
+            report.addNote("ALTER TABLE <schema.events_table> SET (fillfactor = 100, autovacuum_vacuum_scale_factor = 0.01);");
+        }
     }
 }

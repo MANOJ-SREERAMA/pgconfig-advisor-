@@ -20,6 +20,12 @@ public class RiskValidator {
         int sharedBuffers = toInt(values.get("shared_buffers"));
         int workMem = toInt(values.get("work_mem"));
         int maxConnections = toInt(values.get("max_connections"));
+        if (sharedBuffers > 0 && profile.getTotalMemoryMb() > 0) {
+            double sharedBufferRatio = sharedBuffers * 1.0 / profile.getTotalMemoryMb();
+            if (sharedBufferRatio > 0.40) {
+                results.add(ValidationResult.of("shared_buffers", "shared_buffers exceeds 40% of total RAM; may cause OOM or kernel paging issues", Severity.WARNING, RiskLevel.HIGH));
+            }
+        }
         if (sharedBuffers + (workMem * Math.max(1, maxConnections / 4)) > profile.getTotalMemoryMb()) {
             results.add(ValidationResult.of("work_mem", "shared_buffers and concurrent work_mem can exceed available RAM", Severity.ERROR, RiskLevel.HIGH));
         }
